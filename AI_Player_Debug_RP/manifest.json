@@ -1,0 +1,18 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "AI Player+ Render Bisect Probes RP §ev1.0.1§r",
+    "description": "4-probe bisect pack (probe_a..probe_d) to isolate entity rendering on Android 26.x.",
+    "uuid": "bf1d0809-8954-404c-89f4-e481f042d53f",
+    "version": [1, 0, 1],
+    "min_engine_version": [1, 21, 80]
+  },
+  "modules": [
+    {
+      "description": "Bisect Probe Resource Assets",
+      "type": "resources",
+      "uuid": "ff8b1876-680b-4e0f-a476-1e4359e7482d",
+      "version": [1, 0, 1]
+    }
+  ]
+}

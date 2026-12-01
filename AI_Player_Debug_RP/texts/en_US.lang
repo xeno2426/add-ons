@@ -1,0 +1,9 @@
+pack.name=AI Player+ Render Bisect Probes v1.0.1
+entity.gurjar_probe:probe_a.name=Probe A (Vanilla Geo+Tex)
+entity.gurjar_probe:probe_b.name=Probe B (Custom Geo+Vanilla Tex)
+entity.gurjar_probe:probe_c.name=Probe C (Vanilla Geo+Strawberry PNG)
+entity.gurjar_probe:probe_d.name=Probe D (Custom Geo+Strawberry+RC)
+item.spawn_egg.entity.gurjar_probe:probe_a.name=Spawn Probe A
+item.spawn_egg.entity.gurjar_probe:probe_b.name=Spawn Probe B
+item.spawn_egg.entity.gurjar_probe:probe_c.name=Spawn Probe C
+item.spawn_egg.entity.gurjar_probe:probe_d.name=Spawn Probe D

@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Strawberry AI Player+ RP §dv7.0.1§r",
+    "description": "AI Player+ v7.0.1 visuals (galaxy girl skin). Activate together with the BP.",
+    "uuid": "e528005b-3fb7-45b2-9bc1-ce6d3a0cc5ee",
+    "version": [
+      7,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "description": "AI Player+ Resource Assets by GURJAR",
+      "type": "resources",
+      "uuid": "b79a3407-a66a-4dbc-902f-633f2d5febf9",
+      "version": [
+        7,
+        0,
+        1
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "GURJAR"
+    ],
+    "license": "All Rights Reserved - GURJAR"
+  }
+}

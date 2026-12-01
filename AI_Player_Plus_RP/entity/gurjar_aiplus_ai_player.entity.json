@@ -1,0 +1,60 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gurjar_aiplus:ai_player",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/gurjar_aiplus/strawberry"
+      },
+      "geometry": {
+        "default": "geometry.gurjar_aiplus.strawberry"
+      },
+      "animations": {
+        "idle": "animation.gurjar_aiplus.ai_player.idle",
+        "walk": "animation.gurjar_aiplus.ai_player.walk",
+        "run": "animation.gurjar_aiplus.ai_player.run",
+        "jump_air": "animation.gurjar_aiplus.ai_player.jump_air",
+        "fly_hover": "animation.gurjar_aiplus.ai_player.fly_hover",
+        "mine_work": "animation.gurjar_aiplus.ai_player.mine_work",
+        "chop_work": "animation.gurjar_aiplus.ai_player.chop_work",
+        "farm_work": "animation.gurjar_aiplus.ai_player.farm_work",
+        "attack": "animation.gurjar_aiplus.ai_player.attack",
+        "sit": "animation.gurjar_aiplus.ai_player.sit",
+        "wave": "animation.gurjar_aiplus.ai_player.wave",
+        "dance": "animation.gurjar_aiplus.ai_player.dance",
+        "cheer": "animation.gurjar_aiplus.ai_player.cheer",
+        "bow": "animation.gurjar_aiplus.ai_player.bow",
+        "slash_armed": "animation.gurjar_aiplus.ai_player.slash_armed",
+        "slash_unarmed": "animation.gurjar_aiplus.ai_player.slash_unarmed",
+        "look_at_target": "animation.gurjar_aiplus.ai_player.look_at_target",
+        "controller_main": "controller.animation.gurjar_aiplus.ai_player.main"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.ph = 0.0;",
+          "variable.pr = 0.0;",
+          "variable.mv = 0.55;"
+        ],
+        "pre_animation": [
+          "variable.ph = query.modified_distance_moved * 38.17;",
+          "variable.pr = query.modified_distance_moved * 42.0;",
+          "variable.mv = math.clamp(query.modified_move_speed * 1.5, 0.55, 1.0);"
+        ],
+        "animate": [
+          "controller_main",
+          "look_at_target"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.gurjar_aiplus.ai_player"
+      ],
+      "spawn_egg": {
+        "base_color": "#00D8FF",
+        "overlay_color": "#FFD700"
+      }
+    }
+  }
+}

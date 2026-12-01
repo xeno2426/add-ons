@@ -1,0 +1,562 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.gurjar_aiplus.ai_player.main": {
+   "initial_state": "normal",
+   "states": {
+    "normal": {
+     "animations": [
+      {
+       "idle": "query.modified_move_speed <= 0.05 && query.is_on_ground"
+      },
+      {
+       "walk": "query.modified_move_speed > 0.05 && query.is_on_ground"
+      },
+      {
+       "jump_air": "!query.is_on_ground"
+      },
+      {
+       "attack": "(variable.attack_time ?? 0.0) > 0.0"
+      }
+     ],
+     "transitions": [
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.2,
+     "blend_via_shortest_path": true
+    },
+    "running": {
+     "animations": [
+      {
+       "idle": "query.modified_move_speed <= 0.05 && query.is_on_ground"
+      },
+      {
+       "run": "query.modified_move_speed > 0.05 && query.is_on_ground"
+      },
+      {
+       "jump_air": "!query.is_on_ground"
+      },
+      {
+       "attack": "(variable.attack_time ?? 0.0) > 0.0"
+      }
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      }
+     ],
+     "blend_transition": 0.2,
+     "blend_via_shortest_path": true
+    },
+    "working": {
+     "animations": [
+      {
+       "mine_work": "query.modified_move_speed <= 0.05"
+      },
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      }
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.15,
+     "blend_via_shortest_path": true
+    },
+    "chopping": {
+     "animations": [
+      {
+       "chop_work": "query.modified_move_speed <= 0.05"
+      },
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      }
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.15,
+     "blend_via_shortest_path": true
+    },
+    "farming": {
+     "animations": [
+      {
+       "farm_work": "query.modified_move_speed <= 0.05"
+      },
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      }
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.15,
+     "blend_via_shortest_path": true
+    },
+    "slashing": {
+     "animations": [
+      {
+       "idle": "query.modified_move_speed <= 0.05"
+      },
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      },
+      {
+       "slash_armed": "query.is_chested"
+      },
+      {
+       "slash_unarmed": "!query.is_chested"
+      }
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.1,
+     "blend_via_shortest_path": true
+    },
+    "sitting": {
+     "animations": [
+      "sit"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.25,
+     "blend_via_shortest_path": true
+    },
+    "flying": {
+     "animations": [
+      "fly_hover"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.25,
+     "blend_via_shortest_path": true
+    },
+    "waving": {
+     "animations": [
+      "wave"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.2,
+     "blend_via_shortest_path": true
+    },
+    "dancing": {
+     "animations": [
+      "dance"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.25,
+     "blend_via_shortest_path": true
+    },
+    "cheering": {
+     "animations": [
+      "cheer"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "bowing": "query.mark_variant == 7"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.15,
+     "blend_via_shortest_path": true
+    },
+    "bowing": {
+     "animations": [
+      "bow"
+     ],
+     "transitions": [
+      {
+       "normal": "query.mark_variant == 0"
+      },
+      {
+       "working": "query.mark_variant == 1"
+      },
+      {
+       "sitting": "query.mark_variant == 2"
+      },
+      {
+       "flying": "query.mark_variant == 3"
+      },
+      {
+       "waving": "query.mark_variant == 4"
+      },
+      {
+       "dancing": "query.mark_variant == 5"
+      },
+      {
+       "cheering": "query.mark_variant == 6"
+      },
+      {
+       "chopping": "query.mark_variant == 8"
+      },
+      {
+       "farming": "query.mark_variant == 9"
+      },
+      {
+       "slashing": "query.mark_variant == 10"
+      },
+      {
+       "running": "query.mark_variant == 11"
+      }
+     ],
+     "blend_transition": 0.3,
+     "blend_via_shortest_path": true
+    }
+   }
+  }
+ }
+}

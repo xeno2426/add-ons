@@ -1,0 +1,36 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "AI Player+ Render Bisect Probes BP §ev1.0.1§r",
+    "description": "4-probe bisect pack (probe_a..probe_d) with automatic name tags.",
+    "uuid": "7bc12a50-94c4-4050-b2c1-4b8e57b30722",
+    "version": [1, 0, 1],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "description": "Bisect Probe Entity Data",
+      "type": "data",
+      "uuid": "66355ebe-7aaa-427d-b5f8-33dbad692b50",
+      "version": [1, 0, 1]
+    },
+    {
+      "description": "Bisect Probe NameTag Script",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "55d6ad84-faaa-4cf5-9fb9-5a3d5ea795f6",
+      "version": [1, 0, 1],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bf1d0809-8954-404c-89f4-e481f042d53f",
+      "version": [1, 0, 1]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    }
+  ]
+}

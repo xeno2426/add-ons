@@ -1,0 +1,66 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Strawberry AI Player+ BP §dv7.0.1§r",
+    "description": "AI Player+ v7.0.1 Strawberry Survival Edition by GURJAR - survival start, crafting, base+chests, Create-aware. Needs the RP.",
+    "uuid": "97f15646-620e-4222-ab3f-80e44ce44c1c",
+    "version": [
+      7,
+      0,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "description": "AI Player+ Behavior Data by GURJAR",
+      "type": "data",
+      "uuid": "213c27f2-59c5-4a89-83c9-3b41a9b0c0cc",
+      "version": [
+        7,
+        0,
+        1
+      ]
+    },
+    {
+      "description": "AI Player+ Script Engine by GURJAR",
+      "type": "script",
+      "language": "javascript",
+      "uuid": "efae3114-3a42-47db-a7aa-23ef2079d5b5",
+      "version": [
+        7,
+        0,
+        1
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e528005b-3fb7-45b2-9bc1-ce6d3a0cc5ee",
+      "version": [
+        7,
+        0,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.6.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "GURJAR"
+    ],
+    "license": "All Rights Reserved - GURJAR"
+  }
+}

@@ -1,0 +1,851 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "gurjar_aiplus:ai_player",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "gurjar:skin_0": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+      "gurjar:skin_1": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "gurjar:skin_2": {
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "gurjar:skin_3": {
+        "minecraft:variant": {
+          "value": 3
+        }
+      },
+      "gurjar:skin_4": {
+        "minecraft:variant": {
+          "value": 4
+        }
+      },
+      "gurjar:unarmed": {
+        "minecraft:attack": {
+          "damage": 4
+        }
+      },
+      "gurjar:armed_sword": {
+        "minecraft:is_chested": {},
+        "minecraft:attack": {
+          "damage": 14
+        }
+      },
+      "gurjar:anim_normal": {
+        "minecraft:mark_variant": {
+          "value": 0
+        }
+      },
+      "gurjar:anim_work": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
+      "gurjar:anim_sit": {
+        "minecraft:mark_variant": {
+          "value": 2
+        }
+      },
+      "gurjar:anim_fly": {
+        "minecraft:mark_variant": {
+          "value": 3
+        }
+      },
+      "gurjar:anim_wave": {
+        "minecraft:mark_variant": {
+          "value": 4
+        }
+      },
+      "gurjar:mode_follow": {
+        "minecraft:movement": {
+          "value": 0.29
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 0.85,
+          "xz_dist": 7,
+          "y_dist": 3
+        }
+      },
+      "gurjar:mode_stay": {
+        "minecraft:movement": {
+          "value": 0.0
+        }
+      },
+      "gurjar:mode_explore": {
+        "minecraft:movement": {
+          "value": 0.3
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 4,
+          "speed_multiplier": 1.0,
+          "xz_dist": 20,
+          "y_dist": 6
+        }
+      },
+      "gurjar:mode_fly": {
+        "minecraft:movement": {
+          "value": 0.35
+        },
+        "minecraft:can_fly": {},
+        "minecraft:physics": {
+          "has_gravity": false,
+          "has_collision": true
+        }
+      },
+      "gurjar:combat_enabled": {
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 16.0,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "zombie"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "undead"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "skeleton"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "spider"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "creeper"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "illager"
+                  }
+                ]
+              },
+              "max_dist": 16
+            }
+          ]
+        },
+        "minecraft:behavior.melee_attack": {
+          "priority": 2,
+          "speed_multiplier": 1.25,
+          "track_target": true
+        }
+      },
+      "gurjar:combat_passive": {},
+      "gurjar:anim_dance": {
+        "minecraft:mark_variant": {
+          "value": 5
+        }
+      },
+      "gurjar:anim_cheer": {
+        "minecraft:mark_variant": {
+          "value": 6
+        }
+      },
+      "gurjar:anim_bow": {
+        "minecraft:mark_variant": {
+          "value": 7
+        }
+      },
+      "gurjar:anim_chop": {
+        "minecraft:mark_variant": {
+          "value": 8
+        }
+      },
+      "gurjar:anim_farm": {
+        "minecraft:mark_variant": {
+          "value": 9
+        }
+      },
+      "gurjar:anim_slash": {
+        "minecraft:mark_variant": {
+          "value": 10
+        }
+      },
+      "gurjar:anim_run": {
+        "minecraft:mark_variant": {
+          "value": 11
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "ai_companion",
+          "gurjar_aiplus",
+          "irongolem",
+          "mob"
+        ]
+      },
+      "minecraft:is_tamed": {},
+      "minecraft:nameable": {
+        "always_show": true,
+        "allow_name_tag_renaming": true
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true,
+        "breathes_air": true
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              }
+            },
+            "swing": true,
+            "interact_text": "action.interact.gurjar_open"
+          }
+        ]
+      },
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_pass_doors": true,
+        "can_open_doors": true,
+        "can_walk": true,
+        "can_swim": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:can_climb": {},
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.8
+      },
+      "minecraft:inventory": {
+        "inventory_size": 27,
+        "container_type": "horse",
+        "private": false,
+        "restrict_to_owner": false
+      },
+      "minecraft:equipment": {},
+      "minecraft:equippable": {},
+      "minecraft:shareables": {
+        "all_items": true,
+        "all_items_max_amount": 64,
+        "items": [
+          {
+            "item": "minecraft:netherite_sword",
+            "priority": 0,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_sword",
+            "priority": 0,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:iron_sword",
+            "priority": 0,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:stone_sword",
+            "priority": 1,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:wooden_sword",
+            "priority": 1,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_pickaxe",
+            "priority": 1,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:iron_pickaxe",
+            "priority": 1,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:diamond_axe",
+            "priority": 1,
+            "max_amount": 1
+          },
+          {
+            "item": "minecraft:iron_axe",
+            "priority": 1,
+            "max_amount": 1
+          }
+        ]
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.pickup_items": {
+        "priority": 3,
+        "max_dist": 8,
+        "goal_radius": 1.6,
+        "speed_multiplier": 1.2,
+        "pickup_based_on_chance": false,
+        "can_pickup_any_item": true
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 7,
+        "look_distance": 12.0,
+        "probability": 0.08
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 8
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:persistent": {}
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "gurjar:skin_0",
+            "gurjar:unarmed",
+            "gurjar:anim_normal",
+            "gurjar:mode_follow",
+            "gurjar:combat_enabled"
+          ]
+        }
+      },
+      "gurjar:equip_weapon": {
+        "remove": {
+          "component_groups": [
+            "gurjar:unarmed"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:armed_sword"
+          ]
+        }
+      },
+      "gurjar:unequip_weapon": {
+        "remove": {
+          "component_groups": [
+            "gurjar:armed_sword"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:unarmed"
+          ]
+        }
+      },
+      "gurjar:set_skin_0": {
+        "remove": {
+          "component_groups": [
+            "gurjar:skin_1",
+            "gurjar:skin_2",
+            "gurjar:skin_3",
+            "gurjar:skin_4"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:skin_0"
+          ]
+        }
+      },
+      "gurjar:set_skin_1": {
+        "remove": {
+          "component_groups": [
+            "gurjar:skin_0",
+            "gurjar:skin_2",
+            "gurjar:skin_3",
+            "gurjar:skin_4"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:skin_1"
+          ]
+        }
+      },
+      "gurjar:set_skin_2": {
+        "remove": {
+          "component_groups": [
+            "gurjar:skin_0",
+            "gurjar:skin_1",
+            "gurjar:skin_3",
+            "gurjar:skin_4"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:skin_2"
+          ]
+        }
+      },
+      "gurjar:set_skin_3": {
+        "remove": {
+          "component_groups": [
+            "gurjar:skin_0",
+            "gurjar:skin_1",
+            "gurjar:skin_2",
+            "gurjar:skin_4"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:skin_3"
+          ]
+        }
+      },
+      "gurjar:set_skin_4": {
+        "remove": {
+          "component_groups": [
+            "gurjar:skin_0",
+            "gurjar:skin_1",
+            "gurjar:skin_2",
+            "gurjar:skin_3"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:skin_4"
+          ]
+        }
+      },
+      "gurjar:anim_normal": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_normal"
+          ]
+        }
+      },
+      "gurjar:anim_work": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_work"
+          ]
+        }
+      },
+      "gurjar:anim_sit": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_sit"
+          ]
+        }
+      },
+      "gurjar:anim_fly": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_fly"
+          ]
+        }
+      },
+      "gurjar:anim_wave": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_wave"
+          ]
+        }
+      },
+      "gurjar:set_follow": {
+        "remove": {
+          "component_groups": [
+            "gurjar:mode_stay",
+            "gurjar:mode_explore",
+            "gurjar:mode_fly",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_work",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:mode_follow",
+            "gurjar:anim_normal"
+          ]
+        }
+      },
+      "gurjar:set_stay": {
+        "remove": {
+          "component_groups": [
+            "gurjar:mode_follow",
+            "gurjar:mode_explore",
+            "gurjar:mode_fly",
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:mode_stay",
+            "gurjar:anim_sit"
+          ]
+        }
+      },
+      "gurjar:set_explore": {
+        "remove": {
+          "component_groups": [
+            "gurjar:mode_follow",
+            "gurjar:mode_stay",
+            "gurjar:mode_fly",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_work",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:mode_explore",
+            "gurjar:anim_normal"
+          ]
+        }
+      },
+      "gurjar:set_fly": {
+        "remove": {
+          "component_groups": [
+            "gurjar:mode_stay",
+            "gurjar:anim_sit",
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:mode_fly",
+            "gurjar:anim_fly"
+          ]
+        }
+      },
+      "gurjar:enable_combat": {
+        "remove": {
+          "component_groups": [
+            "gurjar:combat_passive"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:combat_enabled"
+          ]
+        }
+      },
+      "gurjar:disable_combat": {
+        "remove": {
+          "component_groups": [
+            "gurjar:combat_enabled"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:combat_passive"
+          ]
+        }
+      },
+      "gurjar:anim_dance": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_dance"
+          ]
+        }
+      },
+      "gurjar:anim_cheer": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_cheer"
+          ]
+        }
+      },
+      "gurjar:anim_bow": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_bow"
+          ]
+        }
+      },
+      "gurjar:anim_chop": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_chop"
+          ]
+        }
+      },
+      "gurjar:anim_farm": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_slash",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_farm"
+          ]
+        }
+      },
+      "gurjar:anim_slash": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_run"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_slash"
+          ]
+        }
+      },
+      "gurjar:anim_run": {
+        "remove": {
+          "component_groups": [
+            "gurjar:anim_normal",
+            "gurjar:anim_work",
+            "gurjar:anim_sit",
+            "gurjar:anim_fly",
+            "gurjar:anim_wave",
+            "gurjar:anim_dance",
+            "gurjar:anim_cheer",
+            "gurjar:anim_bow",
+            "gurjar:anim_chop",
+            "gurjar:anim_farm",
+            "gurjar:anim_slash"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gurjar:anim_run"
+          ]
+        }
+      }
+    }
+  }
+}

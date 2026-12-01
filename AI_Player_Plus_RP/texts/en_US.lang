@@ -1,0 +1,6 @@
+entity.gurjar_aiplus:ai_player.name=§dStrawberry (AI Player+)§r
+item.spawn_egg.entity.gurjar_aiplus:ai_player.name=§dSpawn Strawberry§r
+item.gurjar_aiplus:controller.name=§b* AI Player+ Controller (by GURJAR) *§r
+action.interact.gurjar_open=Open AI Player+ Menu
+pack.name=Strawberry AI Player+ v7.0.1 by GURJAR
+gurjar_aiplus.rp_status=§a✔ AI Player+ visuals loaded (Resource Pack active)§r

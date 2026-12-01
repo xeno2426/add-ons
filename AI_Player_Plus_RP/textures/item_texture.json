@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "AI Player+ RP",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "gurjar_aiplus_controller": {
+      "textures": "textures/items/gurjar_aiplus/controller"
+    }
+  }
+}
